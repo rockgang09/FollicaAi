@@ -1,0 +1,76 @@
+<section class="login-page">
+  <div class="login-shell">
+    <div class="login-hero">
+      <div class="hero-chip">&#10024; Demo access</div>
+      <h1>Welcome back to the Follica AI demo.</h1>
+      <p>
+        Sign in to view sample reports, explore screens, and test the demo flow.
+      </p>
+      <div class="hero-list">
+        <div class="hero-list-item">
+          <span class="hero-icon">&#128300;</span>
+          <div>
+            <h3>Analysis preview</h3>
+            <p>Walk through the upload and progress steps.</p>
+          </div>
+        </div>
+        <div class="hero-list-item">
+          <span class="hero-icon">&#128202;</span>
+          <div>
+            <h3>Report layout</h3>
+            <p>Review sample findings and recommendations.</p>
+          </div>
+        </div>
+        <div class="hero-list-item">
+          <span class="hero-icon">&#128274;</span>
+          <div>
+            <h3>Demo privacy</h3>
+            <p>No real data is stored or shared in this preview.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-card">
+      <div class="login-badge">&#127775; Demo access</div>
+      <h2>Sign in</h2>
+      <p>Enter your details to continue.</p>
+
+      <form class="login-form" autocomplete="on" (submit)="handleSubmit($event)">
+        <label>
+          Email address
+          <input type="email" placeholder="you@example.com" required />
+        </label>
+
+        <label>
+          Password
+          <input type="password" placeholder="Enter your password" required />
+        </label>
+
+        <div class="login-row">
+          <label class="remember">
+            <input type="checkbox" checked />
+            Remember me
+          </label>
+          <button class="link-button" type="button">Forgot password?</button>
+        </div>
+
+        <button class="btn btn-primary login-submit" type="submit">
+          Login
+        </button>
+      </form>
+
+      <div class="login-divider">
+        <span>or</span>
+      </div>
+
+      <button class="btn btn-secondary login-secondary" type="button">
+        Continue with Google
+      </button>
+
+      <p class="login-footer">
+        New here? <a routerLink="/home" fragment="cta">Return to the demo</a>
+      </p>
+    </div>
+  </div>
+</section>

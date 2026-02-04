@@ -1,0 +1,212 @@
+<!-- Main Container -->
+<div class="container">
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-badge">&#128373; Demo Preview · Not yet deployed</div>
+    <h1>
+      Hair Analysis
+      <span class="highlight">Demo</span>
+    </h1>
+    <p>
+      This is a UI demo that simulates the analysis flow. Upload a photo to
+      preview the experience and see a sample report layout.
+    </p>
+  </section>
+
+  <!-- Upload Section -->
+  <section class="upload-section">
+    <div class="glass-card">
+      <div
+        class="upload-zone"
+        [class.dragover]="isDragOver"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave()"
+        (drop)="onDrop($event)"
+      >
+        <div class="upload-icon">&#128248;</div>
+        <h3>Try the Demo</h3>
+        <p>
+          Upload a photo to preview the analysis flow and report screens.
+        </p>
+
+        <button class="btn btn-primary" type="button" (click)="fileInput.click()">
+          Choose Photo
+        </button>
+
+        <button class="btn btn-secondary" type="button" (click)="openCamera()">
+          Use Camera
+        </button>
+
+        <input
+          #fileInput
+          type="file"
+          id="fileInput"
+          accept="image/*"
+          (change)="handleFileSelect($event)"
+        />
+      </div>
+
+      <div id="preview" *ngIf="previewImage || isAnalyzing || analysisComplete">
+        <img
+          *ngIf="previewImage"
+          id="previewImage"
+          [src]="previewImage"
+          alt="Preview"
+        />
+
+        <div class="analyzing" *ngIf="isAnalyzing">
+          <h3 class="analysis-title">&#10024; Analyzing Your Photo...</h3>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="progress"></div>
+          </div>
+          <p>Our AI is examining your hair health</p>
+        </div>
+
+        <div class="analysis-result" *ngIf="analysisComplete">
+          <h3>&#127881; Analysis Complete!</h3>
+          <p>
+            Your comprehensive hair health report is ready with personalized
+            insights and recommendations.
+          </p>
+          <button class="btn btn-primary" type="button" (click)="viewReport()">
+            View Full Report
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Highlights -->
+  <div class="stats-banner">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>Local</h3>
+        <p>Image preview only</p>
+      </div>
+      <div class="stat-item">
+        <h3>Mock</h3>
+        <p>Analysis progress</p>
+      </div>
+      <div class="stat-item">
+        <h3>Sample</h3>
+        <p>Report layout</p>
+      </div>
+      <div class="stat-item">
+        <h3>Demo</h3>
+        <p>No data saved</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="section-title">
+      <h2>What the Demo Includes</h2>
+      <p>Core screens and flows, presented with sample content</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">&#128300;</div>
+        <h3>Analysis Flow</h3>
+        <p>
+          A guided upload experience with progress feedback and status states.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">&#128142;</div>
+        <h3>Report Layout</h3>
+        <p>
+          A structured results view with placeholders for insights and next steps.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">&#9889;</div>
+        <h3>Responsive UI</h3>
+        <p>
+          Desktop and mobile layouts tuned for quick scanning and clarity.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">&#128202;</div>
+        <h3>Progress States</h3>
+        <p>
+          Sample loading, completion, and report states for the demo flow.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">&#128274;</div>
+        <h3>Privacy Notes</h3>
+        <p>
+          Demo messaging that clarifies no data is stored or shared.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">&#128104;&#8205;&#9877;&#65039;</div>
+        <h3>Planned Enhancements</h3>
+        <p>
+          Space for future clinical inputs, metrics, and recommendations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Timeline -->
+  <section class="process" id="process">
+    <div class="section-title">
+      <h2>How It Works</h2>
+      <p>Preview the demo flow in four simple steps</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="step-num">1</div>
+        <h4>Upload Photo</h4>
+        <p>Choose a clear image for the demo preview</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="step-num">2</div>
+        <h4>Demo Analysis</h4>
+        <p>See the simulated progress and status changes</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="step-num">3</div>
+        <h4>Get Report</h4>
+        <p>Review a sample report layout and messaging</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="step-num">4</div>
+        <h4>Review Next Steps</h4>
+        <p>Explore placeholder recommendations and notes</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta" id="cta">
+    <div class="cta-box">
+      <h2>Run the Demo Flow</h2>
+      <p>This preview shows UI behavior only. No real analysis is performed.</p>
+      <button
+        class="btn btn-primary cta-button"
+        type="button"
+        (click)="scrollToUpload()"
+      >
+        Start Demo
+      </button>
+    </div>
+  </section>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 Follica AI. Demo experience for preview purposes.</p>
+</footer>
